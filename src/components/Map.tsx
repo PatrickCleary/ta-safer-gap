@@ -1,10 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "@maplibre/maplibre-gl-compare/dist/maplibre-gl-compare.css";
-import MapLibreCompare from "@maplibre/maplibre-gl-compare";
 
 
 const MAPTILER_KEY = process.env.NEXT_PUBLIC_MAPTILER_KEY;
@@ -122,9 +122,17 @@ export default function Map() {
       <div ref={afterRef} style={{ position: "absolute", inset: 0 }} />
       <button
         onClick={toggleBaseLayer}
-        className="absolute top-2 right-2 z-10 mt-24 rounded bg-white px-3 py-1.5 text-sm font-medium text-gray-700 shadow hover:bg-gray-100"
+        className="absolute top-2 cursor-pointer active:scale-95 right-2 z-10 mt-24 overflow-hidden rounded-md shadow hover:shadow-lg transition-shadow"
+        style={{ width: 72, height: 72 }}
       >
-        {baseLayer === "satellite" ? "Standard" : "Satellite"}
+        <img
+          src={baseLayer === "satellite" ? "/standard.jpg" : "/satellite.jpg"}
+          alt={baseLayer === "satellite" ? "Standard" : "Satellite"}
+          className="w-full h-full object-cover"
+        />
+        <span className="absolute bottom-0 inset-x-0 bg-black/60 text-white text-[10px]  py-0.5 text-center font-">
+          {baseLayer === "satellite" ? "Standard" : "Satellite"}
+        </span>
       </button>
     </div>
   );
