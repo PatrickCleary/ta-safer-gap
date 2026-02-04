@@ -6,8 +6,11 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import "@maplibre/maplibre-gl-compare/dist/maplibre-gl-compare.css";
 import MapLibreCompare from "@maplibre/maplibre-gl-compare";
 
+
+const MAPTILER_KEY = process.env.NEXT_PUBLIC_MAPTILER_KEY;
+
 const STYLES = {
-  satellite: "https://tiles.stadiamaps.com/styles/alidade_satellite.json",
+  satellite: `https://api.maptiler.com/maps/satellite/style.json?key=${MAPTILER_KEY}`,
   standard: "https://tiles.stadiamaps.com/styles/alidade_bright.json",
 } as const;
 
@@ -46,11 +49,17 @@ export default function Map() {
     if (!wrapperRef.current || !beforeRef.current || !afterRef.current) return;
     if (beforeMap.current) return;
 
+    const maxBounds: maplibregl.LngLatBoundsLike = [
+      [-73.9838, 40.6601],
+      [-73.9564, 40.6879],
+    ];
+
     beforeMap.current = new maplibregl.Map({
       container: beforeRef.current,
       style: STYLES.satellite,
       center: [-73.97009661, 40.67386867],
       zoom: 16,
+      maxBounds,
     });
 
     afterMap.current = new maplibregl.Map({
@@ -58,6 +67,7 @@ export default function Map() {
       style: STYLES.satellite,
       center: [-73.97009661, 40.67386867],
       zoom: 16,
+      maxBounds,
     });
 
     afterMap.current.addControl(
